@@ -1,160 +1,294 @@
 /* =========================================
-   DC4P Aviation Edition Specific Styles
+   DC4P Education Edition Specific Styles
+   Brand Palette: Navy (#010f40), Blue (#226ff8), Cyan (#00c6ff)
    ========================================= */
 
-/* Aviation Theme Colors & Hero Overrides */
-.aviation-hero {
-    padding: 140px 0 160px;
-    background-color: var(--secondary);
-    /* Grid texture with aviation-inspired gradient glow */
-    background-image: 
-        radial-gradient(circle at 15% 25%, rgba(0, 199, 235, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 85% 75%, rgba(34, 111, 248, 0.3) 0%, transparent 50%),
-        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+:root {
+    --edu-navy: #010f40;
+    --edu-blue: #226ff8;
+    --edu-cyan: #00c6ff;
+    --edu-cyan-soft: rgba(0, 198, 255, 0.12);
+    --edu-blue-soft: rgba(34, 111, 248, 0.1);
+}
+
+/* Education Hero */
+.edu-hero {
+    padding: 136px 0 165px;
+    background-color: var(--edu-navy);
+    background-image:
+        radial-gradient(circle at 14% 22%, rgba(0, 198, 255, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 86% 74%, rgba(34, 111, 248, 0.34) 0%, transparent 50%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
     position: relative;
-    color: white;
+    color: #ffffff;
     overflow: hidden;
     text-align: center;
 }
 
-/* Abstract coordinate / flight-path decorations */
-.aviation-hero::before {
+.edu-hero::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1.5px, transparent 1.5px);
-    background-size: 15px 15px;
+    inset: 0;
+    background-image: radial-gradient(rgba(0, 198, 255, 0.16) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
     pointer-events: none;
     z-index: 1;
-    opacity: 0.8;
+    opacity: 0.7;
+}
+
+.edu-hero .container {
+    position: relative;
+    z-index: 2;
 }
 
 .edition-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    border: 1px solid var(--primary);
-    background: rgba(0, 199, 235, 0.12);
-    color: var(--primary);
+    border: 1px solid rgba(0, 198, 255, 0.65);
+    background: rgba(0, 198, 255, 0.12);
+    color: var(--edu-cyan);
     padding: 8px 20px;
     border-radius: 50px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 2.5px;
+    letter-spacing: 1.8px;
     margin-bottom: 24px;
-    box-shadow: var(--shadow-glow);
+    box-shadow: 0 0 24px rgba(0, 198, 255, 0.22);
     animation: badgeFloat 3.5s ease-in-out infinite;
-    position: relative;
-    z-index: 2;
 }
 
 @keyframes badgeFloat {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    50% { transform: translateY(-5px); }
 }
 
-.aviation-hero h1 {
-    color: white;
-    font-size: clamp(2.5rem, 5.5vw, 4.2rem);
-    line-height: 1.15;
-    margin-bottom: 16px;
+.edu-hero h1 {
+    color: #ffffff;
+    font-size: clamp(2.3rem, 5vw, 4rem);
+    line-height: 1.14;
+    margin-bottom: 18px;
     font-family: var(--font-main);
-    position: relative;
-    z-index: 2;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.aviation-hero h1 span {
-    color: var(--primary);
+.edu-hero h1 span {
+    color: var(--edu-cyan);
     display: block;
-    font-size: 0.65em;
+    font-size: 0.48em;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.edu-hero p.hero-desc {
+    font-size: clamp(1.02rem, 1.9vw, 1.2rem);
+    color: #dbeafe;
+    max-width: 740px;
+    margin: 0 auto 28px;
+    line-height: 1.65;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f1f5f9;
+    font-size: 0.88rem;
     font-weight: 500;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
+    backdrop-filter: blur(6px);
 }
 
-.aviation-hero p.hero-desc {
-    font-size: clamp(1.05rem, 2vw, 1.25rem);
-    color: #cbd5e1;
-    max-width: 750px;
-    margin: 0 auto;
-    line-height: 1.6;
-    position: relative;
-    z-index: 2;
+.hero-chip i {
+    color: var(--edu-cyan);
+    font-size: 1rem;
 }
 
-/* Container & Grid layout */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--edu-cyan), var(--edu-blue));
+    color: #ffffff;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 12px 30px rgba(0, 198, 255, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-hero-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(0, 198, 255, 0.4);
+}
+
+.btn-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.98rem;
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-hero-secondary:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--edu-cyan);
+}
+
+/* Main Registration Section */
 .register-section {
-    padding: 0 0 100px;
+    padding: 0 0 96px;
     background-color: var(--bg-light);
     position: relative;
 }
 
+/* Central CTA Form Card */
 .form-card {
     background: var(--bg-white);
     border-radius: 24px;
-    box-shadow: var(--shadow-lg);
-    padding: 50px 40px;
-    margin-top: -80px;
+    box-shadow: 0 24px 60px -12px rgba(1, 15, 64, 0.16);
+    padding: 48px 44px;
+    margin-top: -92px;
     position: relative;
     z-index: 10;
     max-width: 960px;
     margin-left: auto;
     margin-right: auto;
-    border: 1px solid rgba(0, 199, 235, 0.1);
+    border: 1px solid rgba(34, 111, 248, 0.14);
+    border-top: 5px solid var(--edu-blue);
 }
 
 .form-header {
     text-align: center;
-    margin-bottom: 40px;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-    padding-bottom: 30px;
+    margin-bottom: 34px;
+    border-bottom: 1px solid rgba(1, 15, 64, 0.08);
+    padding-bottom: 28px;
 }
 
-.form-header i {
-    font-size: 3rem;
-    color: var(--primary);
-    margin-bottom: 12px;
+.form-header-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(0, 198, 255, 0.15), rgba(34, 111, 248, 0.15));
+    color: var(--edu-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+}
+
+.form-header-eyebrow {
     display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: var(--edu-blue);
+    margin-bottom: 8px;
 }
 
 .form-header h2 {
-    font-size: 1.8rem;
-    color: var(--secondary);
-    margin-bottom: 10px;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--edu-navy);
+    margin-bottom: 14px;
 }
 
-.form-header p {
+.form-description {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-description p {
     color: var(--text-light);
     font-size: 1rem;
-    max-width: 600px;
-    margin: 0 auto;
+    line-height: 1.65;
+    margin: 0;
 }
 
-/* Loading Skeleton Spinner */
+.form-description p.lead-question {
+    color: var(--edu-navy);
+    font-weight: 600;
+    font-size: 1.08rem;
+}
+
+.form-audience-note {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(0, 198, 255, 0.1);
+    border: 1px solid rgba(0, 198, 255, 0.35);
+    color: var(--edu-navy);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.form-audience-note i {
+    color: var(--edu-blue);
+    font-size: 1.05rem;
+}
+
+/* Loading Skeleton & Zoho Embed Container */
 .form-loader-wrapper {
     position: relative;
-    min-height: 400px;
+    min-height: 520px;
+    border-radius: 14px;
+    overflow: hidden;
 }
 
 .form-loader {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     background: var(--bg-white);
     z-index: 5;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+    padding: 32px;
+    text-align: center;
 }
 
 .form-loader.hidden {
@@ -164,14 +298,14 @@
 }
 
 .spinner {
-    width: 60px;
-    height: 60px;
-    border: 5px solid var(--primary-light);
-    border-top: 5px solid var(--primary);
+    width: 54px;
+    height: 54px;
+    border: 4px solid rgba(0, 198, 255, 0.2);
+    border-top: 4px solid var(--edu-blue);
+    border-right: 4px solid var(--edu-cyan);
     border-radius: 50%;
-    animation: spin 1s linear infinite;
-    margin-bottom: 24px;
-    box-shadow: 0 0 15px rgba(0, 199, 235, 0.1);
+    animation: spin 0.9s linear infinite;
+    margin-bottom: 18px;
 }
 
 @keyframes spin {
@@ -181,105 +315,229 @@
 
 .form-loader p {
     font-family: var(--font-main);
-    color: var(--secondary);
-    font-size: 1.1rem;
+    color: var(--edu-navy);
+    font-size: 1.05rem;
     font-weight: 600;
-    letter-spacing: 0.5px;
 }
 
-/* Introductory Info Cards below Form Card */
-.info-intro {
-    padding: 80px 0 20px;
+#zf_div_puIQzI_efPe5mofQd8xM48Go0l0E7sWa7G82NqzqwmU {
+    width: 100%;
+    margin: 0 auto;
+}
+
+#zf_div_puIQzI_efPe5mofQd8xM48Go0l0E7sWa7G82NqzqwmU iframe {
+    width: 100% !important;
+    min-height: 560px;
+    margin: 0 auto !important;
+    display: block;
+    border: none;
+}
+
+/* Section Headers */
+.section-block {
+    padding-top: 84px;
     text-align: center;
 }
 
-.info-intro h2 {
-    font-size: 2.2rem;
-    margin-bottom: 15px;
-    color: var(--secondary);
+.section-eyebrow {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--edu-blue-soft);
+    color: var(--edu-blue);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
 }
 
-.info-intro p.subtitle {
+.section-block h2 {
+    font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+    margin-bottom: 14px;
+    color: var(--edu-navy);
+}
+
+.section-block p.subtitle {
     color: var(--text-light);
-    font-size: 1.1rem;
-    max-width: 700px;
-    margin: 0 auto 50px;
+    font-size: 1.06rem;
+    max-width: 720px;
+    margin: 0 auto 44px;
+    line-height: 1.65;
 }
 
+/* Role Value Cards (Teachers, Administrators, School Owners) */
+.audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 26px;
+}
+
+.audience-card {
+    background: var(--bg-white);
+    border-radius: 20px;
+    padding: 32px 26px;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(1, 15, 64, 0.07);
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    position: relative;
+}
+
+.audience-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: rgba(34, 111, 248, 0.35);
+}
+
+.audience-card .role-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--edu-navy), var(--edu-blue));
+    color: var(--edu-cyan);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+}
+
+.audience-card h3 {
+    font-size: 1.2rem;
+    color: var(--edu-navy);
+    margin-bottom: 10px;
+}
+
+.audience-card p {
+    color: var(--text-light);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+/* Key Training Areas Grid */
 .highlights-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 30px;
-    margin-bottom: 40px;
+    grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+    gap: 26px;
 }
 
 .highlight-card {
     background: var(--bg-white);
-    padding: 35px 25px;
+    padding: 32px 24px;
     border-radius: 20px;
     box-shadow: var(--shadow-sm);
-    border-top: 4px solid var(--primary);
-    transition: all 0.3s ease;
+    border-top: 4px solid var(--edu-cyan);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
     text-align: left;
 }
 
 .highlight-card:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-md);
-    border-top-color: var(--accent);
+    border-top-color: var(--edu-blue);
 }
 
 .highlight-card .icon-box {
     width: 50px;
     height: 50px;
     border-radius: 12px;
-    background: var(--primary-light);
-    color: var(--primary-dark);
+    background: rgba(0, 198, 255, 0.12);
+    color: var(--edu-blue);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.5rem;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .highlight-card h3 {
     font-size: 1.15rem;
-    margin-bottom: 12px;
-    color: var(--secondary);
+    margin-bottom: 10px;
+    color: var(--edu-navy);
 }
 
 .highlight-card p {
     color: var(--text-light);
-    font-size: 0.9rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.55;
 }
 
-/* Dynamic Embed styling */
-#zf_div_dR95-WA_Hr0wQY1SC17SoLmEUuIFzpibANf-Wvd83ws {
-    width: 100%;
-    margin: 0 auto;
+/* Bottom CTA Banner */
+.cta-banner {
+    margin-top: 80px;
+    padding: 44px 36px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--edu-navy) 0%, #0a2472 60%, #103a9e 100%);
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 20px 45px rgba(1, 15, 64, 0.2);
+    position: relative;
+    overflow: hidden;
 }
 
-#zf_div_dR95-WA_Hr0wQY1SC17SoLmEUuIFzpibANf-Wvd83ws iframe {
-    width: 100% !important;
-    margin: 0 auto !important;
-    display: block;
+.cta-banner::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 198, 255, 0.25), transparent 70%);
+    pointer-events: none;
+}
+
+.cta-banner-text {
+    max-width: 600px;
+    position: relative;
+    z-index: 1;
+}
+
+.cta-banner-text h3 {
+    color: #ffffff;
+    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    margin-bottom: 8px;
+}
+
+.cta-banner-text p {
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+.cta-banner .btn-hero-primary {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
-    .aviation-hero {
-        padding: 120px 0 120px;
+    .edu-hero {
+        padding: 118px 0 124px;
     }
+
     .form-card {
-        padding: 30px 20px;
-        margin-top: -60px;
-        border-radius: 16px;
+        padding: 28px 18px;
+        margin-top: -64px;
+        border-radius: 18px;
     }
+
     .form-header {
-        margin-bottom: 30px;
+        margin-bottom: 24px;
         padding-bottom: 20px;
     }
-    .form-header h2 {
-        font-size: 1.4rem;
+
+    .section-block {
+        padding-top: 64px;
+    }
+
+    .cta-banner {
+        padding: 32px 24px;
+        margin-top: 64px;
     }
 }
